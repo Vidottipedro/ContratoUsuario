@@ -1,0 +1,227 @@
+:root{
+  --bg:#f9fafb;
+  --card-bg:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --radius:12px;
+  --maxw:1000px;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  margin:0;
+  color:#1f2937;
+  line-height:1.5;
+  padding:36px 16px;
+}
+
+.container{
+  max-width:var(--maxw);
+  margin:0 auto;
+}
+
+/* Header */
+.site-header{
+  text-align:center;
+  margin-bottom:32px;
+}
+.icon-circle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:66px;
+  height:66px;
+  border-radius:999px;
+  margin:0 auto 12px;
+}
+.icon{  
+  width: 22px;
+  height:22px;
+  stroke:currentColor;
+  stroke-width:2;
+  fill:none;
+  color:#0f172a;
+}
+.icon.small{ width:16px; height:16px; stroke-width:1.8; }
+
+.icon-circle.blue{ background:#dbeafe; color:#1e40af; }
+.icon-circle.green{ background:#dcfce7; color:#065f46; }
+
+.site-header h1{
+  margin:6px 0 10px;
+  font-size:28px;
+  font-weight:700;
+}
+.lead{ color:var(--muted); max-width:760px; margin:0 auto 8px;}
+.lead-sm{ color:var(--muted); margin-bottom:12px; }
+.update{ font-size:13px; color:var(--muted) }
+
+/* Cards / sections */
+main{ display:block; }
+.card{
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  padding:22px;
+  margin-bottom:22px;
+  box-shadow:0 1px 4px rgba(13, 18, 29, 0.733);
+  border:1px solid rgba(15,23,42,0.04);
+}
+
+.section-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+.section-header h2{ margin:0; font-size:20px; font-weight:700; color:#0f172a; }
+
+/* Headings and text */
+h3{ font-size:16px; margin:18px 0 8px; color:#111827;}
+p{ margin:0 0 12px; color:#374151; }
+ul{ margin:8px 0 16px 20px; }
+ul li{ margin-bottom:7px; color:#374151; }
+
+/* Highlights / mini cards */
+.highlight{ background:#f8fafc; padding:12px; border-radius:8px; margin-bottom:12px }
+.grid-2{ display:grid; grid-template-columns:1fr; gap:12px; }
+.grid-3{ display:grid; grid-template-columns:1fr; gap:12px; }
+
+@media (min-width:760px){
+  .grid-2{ grid-template-columns:repeat(2,1fr); }
+  .grid-3{ grid-template-columns:repeat(3,1fr); }
+}
+
+.card-mini{ border-radius:10px; padding:12px; text-align:center; color:#111827; }
+.card-mini h4{ margin:8px 0 6px; font-size:15px; }
+.card-mini p{ font-size:13px; color:#334155 }
+
+/* color variants */
+.blue{ background:#dbeafe; }
+.green{ background:#dcfce7; }
+.purple{ background:#f3e8ff; }
+.orange{ background:#ffedd5; }
+.red{ background:#fee2e2; }
+
+/* Note */
+.note{ background:#fef9c3; border-left:4px solid #facc15; padding:12px; border-radius:6px; margin-top:12px; color:#92400e }
+
+/* --- Consent form styles --- */
+.consent-section{ padding-bottom:6px; }
+
+.consent-form{
+  margin-top:12px;
+  display:block;
+  gap:12px;
+}
+
+/* Consent item */
+.consent-item{
+  border:2px solid #e6e9ee;
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:10px;
+  background:#fbfdff;
+  transition:all .18s ease;
+}
+.consent-item.optional{ background:#fbfcff }
+
+.consent-label{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  cursor:pointer;
+  user-select:none;
+}
+
+/* keep native checkbox but style a bit */
+.consent-label input[type="checkbox"]{
+  margin:2px 0 0 0;
+  transform:scale(1.08);
+  width:18px;
+  height:18px;
+}
+
+/* change container when checked (requires modern CSS :has) */
+.consent-item:has(input[type="checkbox"]:checked){
+  border-color:#bbf7d0;
+  background:#f0fff4;
+}
+
+/* optional visual variant */
+.consent-item.optional:has(input[type="checkbox"]:checked){
+  border-color:#bfdbfe;
+  background:#eff6ff;
+}
+
+.consent-body{ display:flex; gap:8px; align-items:flex-start; line-height:1.35; color:#374151; }
+.consent-body .req{ color:#dc2626; margin-right:4px; font-weight:700; }
+
+/* consent note */
+.consent-note{ margin:8px 0 12px; color:var(--muted); font-size:13px; background:#fbfdff; padding:10px; border-radius:8px; }
+
+/* actions */
+.consent-actions{
+  display:flex;
+  gap:12px;
+  margin-top:6px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid rgba(0,0,0,0.06);
+  background:#f3f4f6;
+  color:#111827;
+  transition:all .12s ease;
+}
+
+/* default accept looks disabled (no JS) — will be "enabled" visually when required checks are checked */
+.btn.accept{
+  background:#d1d5db;
+  color:#6b7280;
+  pointer-events:none;
+  opacity:.66;
+  border:1px solid rgba(0,0,0,0.03);
+}
+
+/* enabled state via CSS :has (modern browsers) */
+.consent-form:has(#terms:checked):has(#privacy:checked) .btn.accept{
+  background:var(--accent);
+  color:#fff;
+  pointer-events:auto;
+  opacity:1;
+  border:none;
+  box-shadow:0 6px 18px rgba(37,99,235,0.18);
+}
+
+/* hover styles */
+.btn.accept:hover{ transform:translateY(-1px); }
+.btn.reject{ background:#f8fafc; border:1px solid rgba(15,23,42,0.04); color:#111827; }
+
+.small{ font-size:13px; color:var(--muted); margin-top:8px; }
+
+/* small accessibility & focus */
+.consent-label input[type="checkbox"]:focus-visible,
+.btn:focus-visible{
+  outline:3px solid rgba(37,99,235,0.18);
+  outline-offset:3px;
+  border-radius:8px;
+}
+
+/* responsive tweaks */
+@media (max-width:520px){
+  .icon-circle{ width:48px; height:48px; }
+  .site-header h1{ font-size:22px; }
+  .btn{ width:100%; justify-content:center; }
+  .consent-actions{ flex-direction:column; }
+}
